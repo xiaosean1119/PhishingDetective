@@ -123,7 +123,6 @@ The boards use different fixed-blocker layouts, including split lanes, diamonds,
 ## 12. Audio, assets, and attribution
 
 - Music: “Cozy Puzzle In-Game 1” by MintoDog, CC0; attribution is recorded under `assets/audio/MUSIC_CREDITS.txt`.
-- Kenney Tiny Town art is distributed under CC0 with its included license under `assets/kenney_tiny_city/License.txt`.
 - Maintain license/source notes for any additional third-party visual or audio assets.
 
 ## 13. Future design options (not implemented)

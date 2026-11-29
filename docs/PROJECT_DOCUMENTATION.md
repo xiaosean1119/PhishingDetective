@@ -60,7 +60,6 @@ The verdict button remains disabled until the score target and extra objective a
 | `assets/tiles/` | SVG artwork for the five match symbols |
 | `assets/ui/` | Interface icons and button artwork |
 | `assets/audio/` | Music and sound effects |
-| `assets/kenney_tiny_city/` | Kenney environment art and included license |
 
 ## 7. Progress and settings storage
 
@@ -75,7 +74,6 @@ The game uses Godot's `ConfigFile` API to store progress locally at `user://prog
 ## 9. Assets and attribution
 
 - Music: “Cozy Puzzle In-Game 1” by MintoDog, CC0, used without modification. Full source is in `assets/audio/MUSIC_CREDITS.txt`.
-- Kenney Tiny Town assets: CC0; the supplied license is `assets/kenney_tiny_city/License.txt`.
 - Record the creator, source, and license of any additional external assets before final submission or redistribution.
 
 ## 10. Known limitations and future work

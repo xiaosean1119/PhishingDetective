@@ -114,7 +114,6 @@ Phishing Saga combines a familiar match-three interaction with short cybersecuri
 ## References and asset credits
 
 - MintoDog, “Cozy Puzzle In-Game 1,” OpenGameArt, CC0. See `assets/audio/MUSIC_CREDITS.txt`.
-- Kenney, Tiny Town asset pack, CC0. See `assets/kenney_tiny_city/License.txt`.
 - [Add references for cybersecurity facts, any other external assets, and course materials. Use your teacher's required citation style.]
 
 ## Appendices

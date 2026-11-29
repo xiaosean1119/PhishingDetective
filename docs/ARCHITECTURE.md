@@ -39,10 +39,9 @@ The project uses canvas-item stretch with an expanding aspect mode. The renderer
 | `assets/tiles/` | Five SVG match-tile symbols. |
 | `assets/ui/` | Case, lock, trophy, star, and button graphics. |
 | `assets/audio/` | Music and sound effects, plus music credit. |
-| `assets/kenney_tiny_city/` | Included city art pack and license. |
 | `docs/` | Product, design, architecture, implementation, and report documentation. |
 
-Other scene/script pairs (`main_menu`, `level_map`, `game`, and `cyber_campus`) remain in the project as earlier or supporting scenes. The configured active entry point is the standalone `saga_game.tscn` scene.
+The earlier prototype scenes (`main_menu`, `level_map`, `game`, and `cyber_campus`), their scripts, the quiz question bank, and assets used only by those prototypes have been removed. `saga_game.tscn` is the sole active game scene.
 
 ## 5. State and data model
 

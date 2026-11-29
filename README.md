@@ -32,7 +32,6 @@ Phishing Saga is a 2D educational match-three game about recognizing phishing me
 - `assets/tiles/` — five match symbols
 - `assets/ui/` — case, lock, trophy, star, and button graphics
 - `assets/audio/` — music and sound effects; see `MUSIC_CREDITS.txt` for music attribution
-- `assets/kenney_tiny_city/` — Kenney Tiny Town art pack and license
 - `docs/PROJECT_DOCUMENTATION.md` — technical and user documentation
 - `docs/PRD.md` — product goals, requirements, acceptance criteria, and evaluation plan
 - `docs/MVP_BLUEPRINT.md` — complete MVP scope, current gameplay rules, requirements, and validation checklist
@@ -45,7 +44,6 @@ Player progress and audio preferences are saved locally by Godot under `user://p
 ## Credits and licenses
 
 - Background music “Cozy Puzzle In-Game 1” by MintoDog, CC0. See `assets/audio/MUSIC_CREDITS.txt`.
-- Kenney Tiny Town assets are included with their CC0 license in `assets/kenney_tiny_city/License.txt`.
 - Before submitting or redistributing, add attribution or license details for any other art or audio assets whose source is external.
 
 ## Build
