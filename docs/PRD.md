@@ -73,7 +73,7 @@ The game is not a real-time email filter and does not inspect a player's inbox, 
 | FR-05 | Special tiles | Four-in-a-row matches create a row or column clear tile. Five-in-a-row matches create a Firewall tile. Swapping two special tiles activates a power combo. |
 | FR-06 | Objectives | Each case has a score target and, where configured, a collect-tile or create-special objective. The verdict stays disabled until all requirements are complete. |
 | FR-07 | Clues | Up to three case clues unlock as score reaches one-third, two-thirds, and the full score target. Discovered clues remain visible for the verdict. |
-| FR-08 | Verdict and learning feedback | The player classifies the case. The game reports correctness and displays key signs. Correct verdicts award three stars; incorrect verdicts award two stars and still allow progression. |
+| FR-08 | Verdict and learning feedback | The player classifies the case. The game reports correctness and displays key signs. Correct verdicts award three stars; incorrect verdicts award one star, explain the intended answer, and still allow progression. |
 | FR-09 | Progress persistence | Highest unlocked level, best stars per level, and audio preferences persist locally across launches. |
 | FR-10 | Audio controls | The player can toggle background music and sound effects independently. |
 | FR-11 | No-move recovery | If no valid moves remain, the playable tiles are shuffled and the player is informed. |
@@ -83,7 +83,7 @@ The game is not a real-time email filter and does not inspect a player's inbox, 
 - Each case must have a clear expected verdict and evidence that supports it.
 - Case evidence should cover sender identity, link/domain, urgency, and requests for sensitive information where applicable.
 - Legitimate examples must model safe behavior rather than relying only on a familiar-looking sender.
-- All messages, organizations, phone numbers, and domains are fictional examples for the game.
+- All messages, organizations, phone numbers, and domains are fictional examples for the game. Use reserved `.example` domains so displayed training links cannot lead to real sites.
 - Links are displayed as text only; the game must not navigate to them.
 - Feedback should explain observable indicators and avoid implying that one signal alone proves a message is malicious.
 
@@ -138,3 +138,4 @@ No learner study or outcome data is currently claimed. A future evaluation shoul
 - [ ] Verify local save/load and independent audio toggles.
 - [ ] Test intended desktop window sizes and review text legibility.
 - [ ] Confirm each external asset's attribution and license is present.
+- [ ] Run a first-time-player usability check with 3–5 people; note where they get stuck, whether they can explain a clue behind their verdict, and which levels feel too easy or difficult. Keep notes anonymous and do not collect real messages or credentials.

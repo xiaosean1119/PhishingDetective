@@ -35,6 +35,7 @@ Phishing Saga is a 2D educational match-three game about recognizing phishing me
 - `assets/kenney_tiny_city/` — Kenney Tiny Town art pack and license
 - `docs/PROJECT_DOCUMENTATION.md` — technical and user documentation
 - `docs/PRD.md` — product goals, requirements, acceptance criteria, and evaluation plan
+- `docs/MVP_BLUEPRINT.md` — complete MVP scope, current gameplay rules, requirements, and validation checklist
 - `docs/GAME_DESIGN.md` — game loop, rules, specials, case progression, and UX direction
 - `docs/ARCHITECTURE.md` — runtime structure, board pipeline, state, audio, and persistence
 - `docs/REPORT_TEMPLATE.md` — editable report draft and evaluation checklist

@@ -83,7 +83,7 @@ Special-tile combinations are presented with a `POWER COMBO!` callout and a stro
 
 - Cases include a sender, subject, body, URL text, expected verdict, three clues, and an explanation of key signs.
 - URLs are displayed as text and are not interactive.
-- Correct classification awards three stars; incorrect classification awards two stars and still permits progression. The explanatory feedback identifies the intended answer and key signs.
+- Correct classification awards three stars; incorrect classification awards one star and still permits progression. The result explains the intended answer and key signs, and the player can retry the case before continuing.
 - The level map records the best star count and shows locked, unlocked, and completed cases.
 - The highest unlocked level, best stars, and audio preferences are saved locally.
 
@@ -114,7 +114,7 @@ The boards use different fixed-blocker layouts, including split lanes, diamonds,
 
 ## 11. Case-writing guidelines
 
-- Use fictional organizations, addresses, phone numbers, and domains.
+- Use fictional organizations, addresses, phone numbers, and reserved `.example` domains. Do not use active shorteners or real organization domains in displayed training links.
 - Include enough context for both phishing and legitimate examples to be reasoned about.
 - Prefer multiple corroborating clues; avoid teaching that unusual wording or a single domain feature is conclusive on its own.
 - Keep clues short, observable, and tied to the message on screen.
@@ -132,3 +132,14 @@ The boards use different fixed-blocker layouts, including split lanes, diamonds,
 - Add layered malware blockers that take more than one adjacent match to remove.
 - Convert unused moves into a small end-of-level bonus, if scoring is rebalanced and playtested.
 - Add score-based star thresholds while keeping the phishing verdict as the learning gate.
+
+## 14. MVP playtest checklist
+
+For a small first-time-player check, observe 3–5 players without coaching and record anonymously:
+
+- Can they understand the board goal and start making valid matches?
+- Can they see the case clues and explain one clue that supports their verdict?
+- Which level first causes confusion, repeated failure, or a long pause?
+- Do they understand that an incorrect verdict still allows progress but earns fewer stars?
+
+Use the observations to tune score targets, move counts, and extra objectives. This is usability feedback, not a formal learning-outcome study.

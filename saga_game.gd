@@ -53,15 +53,15 @@ const LEVEL_PUZZLE_TYPES := [
 	"Narrow Channels", "Edge and Center Gates", "Twin Barrier Rows"
 ]
 const LEVELS := [
-	{"title":"Fake Bank Alert", "target":4000, "moves":15, "type":"Email", "sender":"security@paypa1-support.com", "subject":"Urgent: Your account has been locked!", "body":"We detected an unusual sign-in. Verify your identity within 24 hours or your account will be suspended.", "url":"http://bit.ly/secure-paypa1-login", "phishing":true, "clues":["The sender domain uses the number 1 to imitate the letter l.", "A shortened URL hides its real destination.", "The threat of account suspension creates urgency."]},
-	{"title":"Suspicious Parcel Text", "target":5000, "moves":16, "type":"SMS", "sender":"+60 11-2345 6789", "subject":"Parcel delivery problem", "body":"Your parcel cannot be delivered because the address is incomplete. Update your address and pay a small redelivery fee.", "url":"http://sf-express-notice.top/address", "phishing":true, "clues":["Official notices rarely come from an unknown personal number.", "The .top domain is not the courier's official domain.", "A small fee may be bait to steal payment details."]},
-	{"title":"Company Bonus Notice", "target":6000, "moves":17, "type":"Email", "sender":"hr-desk@company.com", "subject":"2026 Performance Bonus Notice", "body":"The annual bonus plan is available on the company intranet. You do not need to reply with a password or verification code.", "url":"https://intranet.company.com/hr/bonus-2026", "phishing":false, "clues":["The sender uses the company's official domain.", "The link points to the company's internal HTTPS site.", "The message does not ask for a password or urgent payment."]},
-	{"title":"Fake System Administrator", "target":7000, "moves":18, "type":"Email", "sender":"admin-update@mail-security-check.net", "subject":"Mailbox full: action required now!", "body":"Your mailbox is 99% full. Click the link and enter your current password and phone verification code to increase storage.", "url":"http://mail-security-check.net/login.php", "phishing":true, "clues":["An external domain is impersonating a system administrator.", "Legitimate IT staff will not ask for your password or 2FA code.", "The website uses unencrypted HTTP."]},
+	{"title":"Fake Bank Alert", "target":4000, "moves":15, "type":"Email", "sender":"security@paypa1-support.example", "subject":"Urgent: Your account has been locked!", "body":"We detected an unusual sign-in. Verify your identity within 24 hours or your account will be suspended.", "url":"http://short.example/p/8k2", "phishing":true, "clues":["The sender domain uses the number 1 to imitate the letter l.", "A short-looking link hides its full destination.", "The threat of account suspension creates urgency."]},
+	{"title":"Suspicious Parcel Text", "target":5000, "moves":16, "type":"SMS", "sender":"+60 11-2345 6789", "subject":"Parcel delivery problem", "body":"Your parcel cannot be delivered because the address is incomplete. Update your address and pay a small redelivery fee.", "url":"http://parcel-service-notice.example/address", "phishing":true, "clues":["Official notices rarely come from an unknown personal number.", "This is not the parcel service's official domain.", "A small fee may be bait to steal payment details."]},
+	{"title":"Company Bonus Notice", "target":6000, "moves":17, "type":"Email", "sender":"hr-desk@company.example", "subject":"2026 Performance Bonus Notice", "body":"The annual bonus plan is available on the company intranet. You do not need to reply with a password or verification code.", "url":"https://intranet.company.example/hr/bonus-2026", "phishing":false, "clues":["The sender uses the company's official domain.", "The link points to the company's internal HTTPS site.", "The message does not ask for a password or urgent payment."]},
+	{"title":"Fake System Administrator", "target":7000, "moves":18, "type":"Email", "sender":"admin-update@mail-security-check.example", "subject":"Mailbox full: action required now!", "body":"Your mailbox is 99% full. Click the link and enter your current password and phone verification code to increase storage.", "url":"http://mail-security-check.example/login.php", "phishing":true, "clues":["An external domain is impersonating a system administrator.", "Legitimate IT staff will not ask for your password or 2FA code.", "The website uses unencrypted HTTP."]},
 	{"title":"Campus Scholarship Notice", "target":8000, "moves":19, "type":"SMS", "sender":"STUDENT-AWARD", "subject":"Scholarship application update", "body":"Sign in to the university's official student portal to check your scholarship status. Contact Student Affairs if you need help.", "url":"https://portal.university.example/student", "phishing":false, "clues":["The message directs you to open the familiar official portal yourself.", "It does not ask you to send a password or code by text.", "There is no unusual payment request or threat."]},
-	{"title":"Fake Cloud File Share", "target":9000, "moves":20, "type":"Email", "sender":"share-notice@cloud-docs-alert.co", "subject":"A board document was shared with you", "body":"The file will be deleted in one hour. Re-enter your email password on the sign-in page to view this confidential document.", "url":"http://cloud-docs-alert.co/view", "phishing":true, "clues":["The sender domain is not a familiar cloud provider's official domain.", "The message pressures you to click by threatening file deletion.", "It asks for your email password on an unfamiliar page."]},
+	{"title":"Fake Cloud File Share", "target":9000, "moves":20, "type":"Email", "sender":"share-notice@cloud-docs-alert.example", "subject":"A board document was shared with you", "body":"The file will be deleted in one hour. Re-enter your email password on the sign-in page to view this confidential document.", "url":"http://cloud-docs-alert.example/view", "phishing":true, "clues":["The sender domain is not a familiar cloud provider's official domain.", "The message pressures you to click by threatening file deletion.", "It asks for your email password on an unfamiliar page."]},
 	{"title":"Library Loan Reminder", "target":10000, "moves":21, "type":"Email", "sender":"library@university.example", "subject":"Library loan due date reminder", "body":"Your borrowed book is due next week. You can renew it during your next library visit. This email does not ask for account details.", "url":"No link", "phishing":false, "clues":["The sender address matches the university domain.", "This is a routine service notice with no pressure to act.", "It does not request sensitive information or payment."]},
-	{"title":"Fake Campus Account Verification", "target":11000, "moves":22, "type":"SMS", "sender":"+60 11-2345 6789", "subject":"Your campus account will be disabled", "body":"We detected unusual activity. Open this link now to verify your account or it will be disabled today.", "url":"http://university-verify-login.xyz", "phishing":true, "clues":["An unknown personal number is sending an account security warning.", "The lookalike domain uses the unusual .xyz suffix.", "The threat of account closure pressures you to open the link."]},
-	{"title":"Final Challenge: Fake Refund", "target":12000, "moves":30, "type":"Email", "sender":"finance-refund@university-billing.help", "subject":"Your tuition refund is ready", "body":"A refund is waiting for you. Before noon today, use this link to enter your bank details, portal password, and one-time verification code.", "url":"http://university-billing.help/refund", "phishing":true, "clues":["The refund notice uses a domain that is not the university's official domain.", "It asks for bank details, a password, and a verification code.", "The deadline creates urgency, and the link is not the official portal."]}
+	{"title":"Fake Campus Account Verification", "target":11000, "moves":22, "type":"SMS", "sender":"+60 11-2345 6789", "subject":"Your campus account will be disabled", "body":"We detected unusual activity. Open this link now to verify your account or it will be disabled today.", "url":"http://university-verify-login.example", "phishing":true, "clues":["An unknown personal number is sending an account security warning.", "The domain is not the university's official student portal.", "The threat of account closure pressures you to open the link."]},
+	{"title":"Final Challenge: Fake Refund", "target":12000, "moves":30, "type":"Email", "sender":"finance-refund@university-billing.example", "subject":"Your tuition refund is ready", "body":"A refund is waiting for you. Before noon today, use this link to enter your bank details, portal password, and one-time verification code.", "url":"http://university-billing.example/refund", "phishing":true, "clues":["The refund notice uses a domain that is not the university's official domain.", "It asks for bank details, a password, and a verification code.", "The deadline creates urgency, and the link is not the official portal."]}
 ]
 const LEVEL_OBJECTIVES: Array[Dictionary] = [
 	{"type":"score"},
@@ -1739,7 +1739,7 @@ func _submit_verdict(player_says_phishing: bool) -> void:
 	for child in verdict_buttons.get_children():
 		verdict_buttons.remove_child(child)
 		child.queue_free()
-	var stars_earned: int = 3 if correct else 2
+	var stars_earned: int = 3 if correct else 1
 	_show_star_rating(stars_earned)
 	if correct:
 		best_stars[level_index] = max(best_stars[level_index], stars_earned)
@@ -1760,7 +1760,7 @@ func _submit_verdict(player_says_phishing: bool) -> void:
 	else:
 		best_stars[level_index] = max(best_stars[level_index], stars_earned)
 		unlocked_level = max(unlocked_level, min(level_index + 2, LEVELS.size()))
-		result_text.text = "Not quite  ·  2 stars. This message is %s." % ("phishing" if data.phishing else "legitimate")
+		result_text.text = "Not quite  ·  1 star. This message is %s." % ("phishing" if data.phishing else "legitimate")
 		message_label.text = "Next case unlocked. You can retry this case or continue."
 		if level_index < LEVELS.size() - 1:
 			var next := Button.new()
@@ -1777,14 +1777,14 @@ func _submit_verdict(player_says_phishing: bool) -> void:
 
 func _verdict_explanation(index: int) -> String:
 	match index:
-		0: return "Lookalike sender, shortened link, and urgent threat."
-		1: return "Unknown sender, unusual domain, and a redelivery fee."
+		0: return "Lookalike sender, short-looking link, and urgent threat."
+		1: return "Unknown sender, unofficial parcel domain, and a redelivery fee."
 		2: return "Official sender and intranet link; no credential request."
 		3: return "Lookalike admin domain asks for a password and 2FA code."
 		4: return "Official student portal; no pressure or sensitive-data request."
 		5: return "Unknown sharing domain, deletion threat, and password request."
 		6: return "Routine university notice; no link or sensitive-data request."
-		7: return "Unknown number, lookalike URL, and same-day threat."
+		7: return "Unknown number, unofficial portal domain, and same-day threat."
 		8: return "Lookalike refund domain asks for bank details, password, and code."
 		_: return "Review the sender, link, and any request for sensitive information."
 

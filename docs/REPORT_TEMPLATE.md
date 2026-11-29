@@ -61,7 +61,7 @@ Case map → case briefing → match-three puzzle → clue review → verdict �
 
 ### Gameplay design
 
-The player matches MAIL, LOCK, LINK, SMS, and SAFE tiles. Each level has a score target and, except for the first level, an additional collection or special-tile objective. Three clues help the player evaluate the displayed email or SMS. A correct verdict earns three stars; an incorrect verdict earns two stars and still unlocks progression.
+The player matches MAIL, LOCK, LINK, SMS, and SAFE tiles. Each level has a score target and, except for the first level, an additional collection or special-tile objective. Three clues help the player evaluate the displayed email or SMS. A correct verdict earns three stars; an incorrect verdict earns one star and still unlocks progression. Training links use reserved `.example` domains and are shown as inert text.
 
 ### Interface and visual design
 

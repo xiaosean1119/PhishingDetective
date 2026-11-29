@@ -21,7 +21,7 @@ The game encourages players to:
 4. Matches award points, trigger falling tiles, and reveal up to three clues.
 5. The player completes the score target and any extra level objective.
 6. The player reviews the evidence and submits a verdict.
-7. The game shows feedback and unlocks the next case. A correct answer earns three stars; an incorrect answer earns two stars and still allows progression.
+7. The game shows feedback and unlocks the next case. A correct answer earns three stars; an incorrect answer earns one star and still allows progression.
 
 ## 4. Rules and objectives
 
