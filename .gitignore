@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported game builds (keep source files in Git; share builds through Releases)
+/PhishingDetective.exe
+/PhishingDetective.console.exe
+/PhishingDetective.pck
+/export/
+/HANDOFF_PHISHING_SAGA.md
