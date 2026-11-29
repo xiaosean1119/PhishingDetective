@@ -25,21 +25,21 @@ The game encourages players to:
 
 ## 4. Rules and objectives
 
-The board uses five tile types: MAIL, LOCK, LINK, SMS, and SAFE. A match of three clears tiles. Matching four or more can create a special tile that clears a row or column. Cleared spaces are refilled by falling tiles; resulting matches can create cascades.
+The board uses five tile types: MAIL, LOCK, LINK, SMS, and SAFE. A match of three clears tiles. A four-match creates a row- or column-clear tile; a five-match creates a Firewall tile that clears every playable tile of the paired symbol when swapped. Swapping two special tiles activates a power combo. Cleared spaces refill by falling tiles; resulting matches can create cascades.
 
 Every level has a score target. Most levels also have a second objective:
 
-| Level | Case | Score target | Extra objective |
-|---|---|---:|---|
-| 1 | Fake Bank Alert | 3,000 | Score target only |
-| 2 | Suspicious Parcel Text | 4,000 | Collect 8 SMS tiles |
-| 3 | Company Bonus Notice | 5,000 | Create 1 special tile |
-| 4 | Fake System Administrator | 6,000 | Collect 8 LOCK tiles |
-| 5 | Campus Scholarship Notice | 7,000 | Collect 9 SAFE tiles |
-| 6 | Fake Cloud File Share | 8,000 | Create 1 special tile |
-| 7 | Library Loan Reminder | 9,000 | Collect 10 LINK tiles |
-| 8 | Fake Campus Account Verification | 10,000 | Collect 10 MAIL tiles |
-| 9 | Final Challenge: Fake Refund | 11,000 | Create 2 special tiles |
+| Level | Case | Score target | Moves | Extra objective |
+|---:|---|---:|---:|---|
+| 1 | Fake Bank Alert | 4,000 | 15 | Score target only |
+| 2 | Suspicious Parcel Text | 5,000 | 16 | Collect 8 SMS tiles |
+| 3 | Company Bonus Notice | 6,000 | 17 | Create 1 special tile |
+| 4 | Fake System Administrator | 7,000 | 18 | Collect 8 LOCK tiles |
+| 5 | Campus Scholarship Notice | 8,000 | 19 | Collect 9 SAFE tiles |
+| 6 | Fake Cloud File Share | 9,000 | 20 | Create 1 special tile |
+| 7 | Library Loan Reminder | 10,000 | 21 | Collect 10 LINK tiles |
+| 8 | Fake Campus Account Verification | 11,000 | 22 | Collect 10 MAIL tiles |
+| 9 | Final Challenge: Fake Refund | 12,000 | 30 | Create 2 special tiles |
 
 The verdict button remains disabled until the score target and extra objective are complete.
 
