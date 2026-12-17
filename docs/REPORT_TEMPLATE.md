@@ -37,7 +37,7 @@ The current version contains nine cases, a match-three board, scoring, clues, le
 
 ### Functional requirements
 
-- Display all nine cases on a map and show best-star progress.
+- Display the case map with lock state and best-star progress.
 - Show the message and learning objective before a level begins.
 - Let players swap adjacent tiles and clear matches.
 - Award points and reveal clues.

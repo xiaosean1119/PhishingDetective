@@ -63,6 +63,7 @@ const LEVELS := [
 	{"title":"Fake Campus Account Verification", "target":11000, "moves":22, "type":"SMS", "sender":"+60 11-2345 6789", "subject":"Your campus account will be disabled", "body":"We detected unusual activity. Open this link now to verify your account or it will be disabled today.", "url":"http://university-verify-login.example", "phishing":true, "clues":["An unknown personal number is sending an account security warning.", "The domain is not the university's official student portal.", "The threat of account closure pressures you to open the link."]},
 	{"title":"Final Challenge: Fake Refund", "target":12000, "moves":30, "type":"Email", "sender":"finance-refund@university-billing.example", "subject":"Your tuition refund is ready", "body":"A refund is waiting for you. Before noon today, use this link to enter your bank details, portal password, and one-time verification code.", "url":"http://university-billing.example/refund", "phishing":true, "clues":["The refund notice uses a domain that is not the university's official domain.", "It asks for bank details, a password, and a verification code.", "The deadline creates urgency, and the link is not the official portal."]}
 ]
+const SEQUENTIAL_UNLOCK_VERSION := 1
 const LEVEL_OBJECTIVES: Array[Dictionary] = [
 	{"type":"score"},
 	{"type":"collect", "kind":3, "target":8},
@@ -75,6 +76,7 @@ const LEVEL_OBJECTIVES: Array[Dictionary] = [
 	{"type":"special", "target":2}
 ]
 
+var unlocked_level := 1
 var best_stars: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 var level_index := 0
 var board: Array = []
@@ -167,6 +169,16 @@ func _load_progress() -> void:
 	var config := ConfigFile.new()
 	if config.load("user://progress.cfg") != OK:
 		return
+	var unlock_version := int(config.get_value("progress", "unlock_mode_version", 0))
+	if unlock_version < SEQUENTIAL_UNLOCK_VERSION:
+		unlocked_level = 1
+		config.set_value("progress", "unlocked_level", unlocked_level)
+		config.set_value("progress", "unlock_mode_version", SEQUENTIAL_UNLOCK_VERSION)
+		var migration_error: Error = config.save("user://progress.cfg")
+		if migration_error != OK:
+			push_warning("Could not reset saved level unlock progress: %s" % error_string(migration_error))
+	else:
+		unlocked_level = clampi(int(config.get_value("progress", "unlocked_level", 1)), 1, LEVELS.size())
 	var saved_stars: Variant = config.get_value("progress", "best_stars", [])
 	if saved_stars is Array:
 		for i in range(mini(best_stars.size(), saved_stars.size())):
@@ -176,6 +188,8 @@ func _load_progress() -> void:
 
 func _save_progress() -> void:
 	var config := ConfigFile.new()
+	config.set_value("progress", "unlocked_level", unlocked_level)
+	config.set_value("progress", "unlock_mode_version", SEQUENTIAL_UNLOCK_VERSION)
 	config.set_value("progress", "best_stars", best_stars)
 	config.set_value("audio", "music_enabled", music_enabled)
 	config.set_value("audio", "sfx_enabled", sfx_enabled)
@@ -492,8 +506,8 @@ func _show_map() -> void:
 	level_buttons.clear()
 	for i in range(LEVELS.size()):
 		var data: Dictionary = LEVELS[i]
-		var is_unlocked := true
-		var is_current: bool = i == level_index
+		var is_unlocked: bool = i + 1 <= unlocked_level
+		var is_current: bool = i + 1 == unlocked_level
 		var node_color := Color("#ffcf62") if is_current else (Color("#d94d9a") if best_stars[i] > 0 else (Color("#f49ac4") if is_unlocked else Color("#d2bdcb")))
 		var case_button := _make_map_node(i, is_unlocked, is_current, node_color)
 		case_button.pressed.connect(_show_case_brief.bind(i))
@@ -1740,6 +1754,7 @@ func _submit_verdict(player_says_phishing: bool) -> void:
 	_show_star_rating(stars_earned)
 	if correct:
 		best_stars[level_index] = max(best_stars[level_index], stars_earned)
+		unlocked_level = max(unlocked_level, mini(level_index + 2, LEVELS.size()))
 		result_text.text = "🎉 Correct! Level complete. You earned %d stars." % stars_earned
 		message_label.text = "Level cleared!"
 		var next := Button.new()
@@ -1755,8 +1770,9 @@ func _submit_verdict(player_says_phishing: bool) -> void:
 		verdict_buttons.add_child(next)
 	else:
 		best_stars[level_index] = max(best_stars[level_index], stars_earned)
+		unlocked_level = max(unlocked_level, mini(level_index + 2, LEVELS.size()))
 		result_text.text = "Not quite  ·  1 star. This message is %s." % ("phishing" if data.phishing else "legitimate")
-		message_label.text = "You can retry this case or choose any other case from the map."
+		message_label.text = "Next level unlocked. You can retry this case or continue."
 		if level_index < LEVELS.size() - 1:
 			var next := Button.new()
 			next.text = "NEXT LEVEL  →"

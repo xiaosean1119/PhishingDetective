@@ -27,7 +27,7 @@ An educational match-three puzzle game in which each board is paired with a fict
 
 ```mermaid
 flowchart TD
-    A[Choose any available case] --> B[Read the message briefing]
+    A[Choose an unlocked case] --> B[Read the message briefing]
     B --> C[Match symbols on the board]
     C --> D[Score and reveal clues]
     D --> E{Score and extra goal complete?}
@@ -84,8 +84,8 @@ Special-tile combinations are presented with a `POWER COMBO!` callout and a stro
 - Cases include a sender, subject, body, URL text, expected verdict, three clues, and an explanation of key signs.
 - URLs are displayed as text and are not interactive.
 - Correct classification awards three stars; incorrect classification awards one star and still permits progression. The result explains the intended answer and key signs, and the player can retry the case before continuing.
-- All nine cases are available from the level map at every launch. The map records each case's best star count and highlights the selected or most recently played case.
-- Best stars and audio preferences are saved locally.
+- The level map records the best star count and shows locked, unlocked, and completed cases. The first case is unlocked at a fresh start; submitting a verdict unlocks the next case.
+- The highest unlocked level, best stars, and audio preferences are saved locally.
 
 ## 9. Current case sequence
 
