@@ -31,6 +31,7 @@ const UI_LOCK_ICON: Texture2D = preload("res://assets/ui/lock.svg")
 const UI_TROPHY_ICON: Texture2D = preload("res://assets/ui/trophy.svg")
 const UI_STAR_FILLED: Texture2D = preload("res://assets/ui/star_filled.svg")
 const UI_STAR_OUTLINE: Texture2D = preload("res://assets/ui/star_outline.svg")
+const BRAND_MARK: Texture2D = preload("res://assets/ui/phishing_saga_mark.svg")
 const GAME_BACKGROUND: Texture2D = preload("res://assets/cyber_campus_bg_bright.png")
 const MATCH_PARTICLE_COLORS := [
 	Color("#73e7ff"), Color("#b8a0ff"), Color("#9df5dc"),
@@ -289,8 +290,16 @@ func _build_shell() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 18)
 	outer.add_child(top)
+	var brand_mark := TextureRect.new()
+	brand_mark.name = "PhishingSagaBrandMark"
+	brand_mark.texture = BRAND_MARK
+	brand_mark.custom_minimum_size = Vector2(46, 46)
+	brand_mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	brand_mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	brand_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(brand_mark)
 	header_title = Label.new()
-	header_title.text = "🛡 PHISHING SAGA"
+	header_title.text = "PHISHING SAGA"
 	header_title.add_theme_font_size_override("font_size", 30)
 	header_title.add_theme_font_override("font", playful_font)
 	header_title.add_theme_color_override("font_color", Color("#6f3159"))
@@ -470,7 +479,7 @@ func _show_map() -> void:
 	_clear_screen()
 	background_art.texture = load("res://assets/level_map_bg.png") as Texture2D
 	background_art.modulate = Color(1.0, 0.86, 0.94, 1.0)
-	header_title.text = "🛡 PHISHING SAGA  ·  Match clues. Stop the threat."
+	header_title.text = "PHISHING SAGA  ·  Match clues. Stop the threat."
 	var intro := _label("CASE ARCHIVE", 30, Color("#63304e"))
 	intro.add_theme_font_override("font", playful_font)
 	intro.add_theme_font_size_override("font_size", 34)
@@ -640,7 +649,7 @@ func _show_case_brief(index: int) -> void:
 	background_art.texture = GAME_BACKGROUND
 	background_art.modulate = Color(0.53, 0.38, 0.52, 1.0)
 	header_back.visible = false
-	header_title.text = "🛡 PHISHING SAGA"
+	header_title.text = "PHISHING SAGA"
 	var data: Dictionary = LEVELS[index]
 	var center := CenterContainer.new()
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL

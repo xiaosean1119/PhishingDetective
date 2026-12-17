@@ -31,6 +31,8 @@ Phishing Saga is a 2D educational match-three game about recognizing phishing me
 - `saga_game.gd` — game flow, levels, board logic, interface, audio, and progress saving
 - `assets/tiles/` — five match symbols
 - `assets/ui/` — case, lock, trophy, star, and button graphics
+- `assets/ui/phishing_saga_logo.svg` — full vector wordmark for the game page or promotional material
+- `icon.svg` — app icon with the shield, match gems, and magnifying glass mark
 - `assets/audio/` — music and sound effects; see `MUSIC_CREDITS.txt` for music attribution
 - `docs/PROJECT_DOCUMENTATION.md` — technical and user documentation
 - `docs/PRD.md` — product goals, requirements, acceptance criteria, and evaluation plan

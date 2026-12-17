@@ -106,6 +106,7 @@ The boards use different fixed-blocker layouts, including split lanes, diamonds,
 ## 10. UX and presentation
 
 - **Visual direction:** Bright cyber-campus environment; pink panels and buttons; pastel tile cards; icon-led board.
+- **Brand mark:** A plum shield with three match gems and a teal magnifying glass; the shield/gem mark appears in the app icon and in-game header.
 - **Hierarchy:** Case and level at the top; score and moves above the board; clue panel and verdict control alongside it.
 - **Feedback:** Tile selection and move hints use borders and glow; matches use particles and score popups; cascades fall into cleared spaces; special tiles have distinctive markings.
 - **Audio:** Optional looping background music with independent sound-effect toggle; match, swap, click, and completion sounds.
