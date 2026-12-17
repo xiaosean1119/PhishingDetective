@@ -50,7 +50,7 @@ The game teaches players to inspect evidence in a message. It is not a real-mess
 
 ```mermaid
 flowchart TD
-    A[Open the case map] --> B[Choose an unlocked case]
+    A[Open the case map] --> B[Choose any of the nine cases]
     B --> C[Read the fictional message briefing]
     C --> D[Swap adjacent tiles and complete board goals]
     D --> E[Earn score and reveal up to three clues]
@@ -66,7 +66,7 @@ flowchart TD
 
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| MVP-01 | Case map | Show nine cases, lock state, target score, and best stars. Only unlocked cases can start. |
+| MVP-01 | Case map | Show all nine cases as available, with target score and best stars. Any case can start at any time. |
 | MVP-02 | Case briefing | Show message type, sender, subject, body, inert URL text, target score, move limit, and objective. |
 | MVP-03 | Tile input | Swap orthogonally adjacent tiles by clicking or dragging. Invalid non-matching swaps revert and do not consume a move. |
 | MVP-04 | Match resolution | Clear runs of three or more, award score, refill from above, and resolve cascades. Fixed blockers stay in place. |
@@ -74,7 +74,7 @@ flowchart TD
 | MVP-06 | Board goals | Track score and any configured collection/special-tile objective. Keep verdict unavailable until all configured goals are met. |
 | MVP-07 | Evidence | Reveal up to three case clues at one-third, two-thirds, and full score target. Keep discovered clues visible for the verdict. |
 | MVP-08 | Verdict feedback | Accept PHISHING or LEGITIMATE, identify correctness, disclose the intended answer and key signs, and award stars. Correct answers earn three stars; incorrect answers earn one star and still allow progression. |
-| MVP-09 | Progress | Unlock the next case after a submitted verdict and save the highest unlocked level and best stars locally. |
+| MVP-09 | Progress | Keep all nine cases available and save best stars per level locally. |
 | MVP-10 | Audio | Let players toggle background music and sound effects independently and persist those preferences. |
 | MVP-11 | No-move recovery | Shuffle playable tiles and tell the player when the board has no legal move. |
 
@@ -124,7 +124,7 @@ Fixed blockers cannot be swapped or cleared. Special combo activations should be
 
 - Clue one unlocks at one-third of the score target, clue two at two-thirds, and clue three at the full target.
 - The verdict is enabled once the score target and any extra objective are complete; players may continue playing while moves remain.
-- A correct verdict awards three stars. An incorrect verdict awards one star, shows the correct answer and explanation, and still unlocks progression. The player can retry before continuing.
+- A correct verdict awards three stars. An incorrect verdict awards one star and shows the correct answer and explanation. The player can retry or choose any other case from the map.
 - The map retains the best star rating for each case.
 
 ## Content and safety rules
@@ -168,7 +168,7 @@ The current controller script is intentionally centralized for the existing scop
 
 ## Success measures
 
-The MVP is functionally complete when a player can select an unlocked case, finish its puzzle goals, inspect clues, submit a verdict, understand the feedback, and continue with progress saved locally. The usability check should additionally reveal whether first-time players understand the loop without coaching. No learning improvement or participant outcome is claimed until a suitable study is separately designed and approved.
+The MVP is functionally complete when a player can select any case, finish its puzzle goals, inspect clues, submit a verdict, understand the feedback, and retain best stars and audio preferences locally. The usability check should additionally reveal whether first-time players understand the loop without coaching. No learning improvement or participant outcome is claimed until a suitable study is separately designed and approved.
 
 ## Related project documents
 

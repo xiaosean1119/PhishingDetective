@@ -54,7 +54,7 @@ The game is not a real-time email filter and does not inspect a player's inbox, 
 
 ## 6. Core user journey
 
-1. Open the level map and select an unlocked case.
+1. Open the level map and select any of the nine available cases.
 2. Read the case briefing, including sender, subject, and message body.
 3. Start the puzzle and swap adjacent tiles to make matches.
 4. Earn score, complete the case-specific objective, and reveal clues.
@@ -66,7 +66,7 @@ The game is not a real-time email filter and does not inspect a player's inbox, 
 
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| FR-01 | Case selection | The map shows nine cases, lock state, target score, and saved star rating. Only unlocked levels can be started. |
+| FR-01 | Case selection | The map shows all nine cases as available, with target score and saved star rating. Any case can be started at any time. |
 | FR-02 | Case briefing | A selected case shows its type, sender, subject, message, score target, and objective before play. |
 | FR-03 | Match-three input | A player can swap horizontally or vertically adjacent playable tiles with clicks or a drag. Non-matching swaps are reverted and do not spend a move. |
 | FR-04 | Match resolution | Matches of three or more clear, score, refill from above, and resolve resulting cascades. Blocked cells remain fixed. |
@@ -74,7 +74,7 @@ The game is not a real-time email filter and does not inspect a player's inbox, 
 | FR-06 | Objectives | Each case has a score target and, where configured, a collect-tile or create-special objective. The verdict stays disabled until all requirements are complete. |
 | FR-07 | Clues | Up to three case clues unlock as score reaches one-third, two-thirds, and the full score target. Discovered clues remain visible for the verdict. |
 | FR-08 | Verdict and learning feedback | The player classifies the case. The game reports correctness and displays key signs. Correct verdicts award three stars; incorrect verdicts award one star, explain the intended answer, and still allow progression. |
-| FR-09 | Progress persistence | Highest unlocked level, best stars per level, and audio preferences persist locally across launches. |
+| FR-09 | Progress persistence | Best stars per level and audio preferences persist locally across launches. All nine cases remain available on every launch. |
 | FR-10 | Audio controls | The player can toggle background music and sound effects independently. |
 | FR-11 | No-move recovery | If no valid moves remain, the playable tiles are shuffled and the player is informed. |
 

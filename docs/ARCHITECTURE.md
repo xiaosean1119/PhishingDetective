@@ -59,7 +59,7 @@ Level and case content is currently authored as constants in `saga_game.gd`; it 
 - `board`: 7 × 7 integer grid. `BLOCKED_TILE` is `-2`; `EMPTY_TILE` is `-1`; playable tile kinds are non-negative indices into `TILE_NAMES`.
 - `specials`: parallel grid for `SPECIAL_NONE`, row clear, column clear, and Firewall special types.
 - Run state: current level, score, remaining moves, objective progress, discovered clue indices, selected tile, hints, and busy/animation state.
-- Progress state: highest unlocked level, best star rating per level, music preference, and SFX preference.
+- Progress state: best star rating per level, music preference, and SFX preference. All nine levels are available from startup.
 
 ## 6. Board-resolution pipeline
 
@@ -116,7 +116,7 @@ Special-to-special swaps are treated as valid actions. Pending combo state is co
 ## 9. Persistence and privacy
 
 - Progress is saved locally with Godot `ConfigFile` at `user://progress.cfg`.
-- The file stores unlocked level, best stars, music enabled, and SFX enabled.
+- The file stores best stars, music enabled, and SFX enabled. Older saved unlock values are ignored.
 - The game does not upload saves, telemetry, case answers, or player identifiers.
 - Example URLs are text labels only; the project does not request external pages.
 

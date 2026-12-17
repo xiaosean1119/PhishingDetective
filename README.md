@@ -8,7 +8,7 @@ Phishing Saga is a 2D educational match-three game about recognizing phishing me
 - Match-three gameplay with special tiles and cascading falls
 - Score targets and additional objectives that vary by level
 - Three clues per case, followed by a phishing verdict
-- Star ratings, unlocked levels, and saved progress
+- Star ratings and locally saved best results
 - Optional background music and sound effects
 
 ## Run the project

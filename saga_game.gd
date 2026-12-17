@@ -75,7 +75,6 @@ const LEVEL_OBJECTIVES: Array[Dictionary] = [
 	{"type":"special", "target":2}
 ]
 
-var unlocked_level := 1
 var best_stars: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 var level_index := 0
 var board: Array = []
@@ -168,7 +167,6 @@ func _load_progress() -> void:
 	var config := ConfigFile.new()
 	if config.load("user://progress.cfg") != OK:
 		return
-	unlocked_level = clampi(int(config.get_value("progress", "unlocked_level", 1)), 1, LEVELS.size())
 	var saved_stars: Variant = config.get_value("progress", "best_stars", [])
 	if saved_stars is Array:
 		for i in range(mini(best_stars.size(), saved_stars.size())):
@@ -178,7 +176,6 @@ func _load_progress() -> void:
 
 func _save_progress() -> void:
 	var config := ConfigFile.new()
-	config.set_value("progress", "unlocked_level", unlocked_level)
 	config.set_value("progress", "best_stars", best_stars)
 	config.set_value("audio", "music_enabled", music_enabled)
 	config.set_value("audio", "sfx_enabled", sfx_enabled)
@@ -495,8 +492,8 @@ func _show_map() -> void:
 	level_buttons.clear()
 	for i in range(LEVELS.size()):
 		var data: Dictionary = LEVELS[i]
-		var is_unlocked: bool = i + 1 <= unlocked_level
-		var is_current: bool = i + 1 == unlocked_level
+		var is_unlocked := true
+		var is_current: bool = i == level_index
 		var node_color := Color("#ffcf62") if is_current else (Color("#d94d9a") if best_stars[i] > 0 else (Color("#f49ac4") if is_unlocked else Color("#d2bdcb")))
 		var case_button := _make_map_node(i, is_unlocked, is_current, node_color)
 		case_button.pressed.connect(_show_case_brief.bind(i))
@@ -1743,7 +1740,6 @@ func _submit_verdict(player_says_phishing: bool) -> void:
 	_show_star_rating(stars_earned)
 	if correct:
 		best_stars[level_index] = max(best_stars[level_index], stars_earned)
-		unlocked_level = max(unlocked_level, min(level_index + 2, LEVELS.size()))
 		result_text.text = "🎉 Correct! Level complete. You earned %d stars." % stars_earned
 		message_label.text = "Level cleared!"
 		var next := Button.new()
@@ -1759,9 +1755,8 @@ func _submit_verdict(player_says_phishing: bool) -> void:
 		verdict_buttons.add_child(next)
 	else:
 		best_stars[level_index] = max(best_stars[level_index], stars_earned)
-		unlocked_level = max(unlocked_level, min(level_index + 2, LEVELS.size()))
 		result_text.text = "Not quite  ·  1 star. This message is %s." % ("phishing" if data.phishing else "legitimate")
-		message_label.text = "Next case unlocked. You can retry this case or continue."
+		message_label.text = "You can retry this case or choose any other case from the map."
 		if level_index < LEVELS.size() - 1:
 			var next := Button.new()
 			next.text = "NEXT LEVEL  →"

@@ -63,7 +63,7 @@ The verdict button remains disabled until the score target and extra objective a
 
 ## 7. Progress and settings storage
 
-The game uses Godot's `ConfigFile` API to store progress locally at `user://progress.cfg`. Saved data includes the highest unlocked level, best star rating per level, and music and sound-effect preferences. The save file is created on the player's device; it is not included in the project repository.
+The game uses Godot's `ConfigFile` API to store progress locally at `user://progress.cfg`. Saved data includes best star ratings per level and music and sound-effect preferences. All nine levels are available from startup. The save file is created on the player's device; it is not included in the project repository.
 
 ## 8. Installation and launch
 
